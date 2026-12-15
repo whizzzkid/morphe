@@ -2,13 +2,13 @@
 // TODO: Delete this patch and the example patch extension code.
 //
 
-package app.template.patches.example
+package dev.whizzzkid.patches.example
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.template.patches.shared.Constants.COMPATIBILITY_EXAMPLE
+import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_EXAMPLE
 
-private const val EXTENSION_CLASS = "Lapp/template/extension/ExamplePatch;"
+private const val EXTENSION_CLASS = "Ldev/whizzzkid/extension/ExamplePatch;"
 
 @Suppress("unused")
 val examplePatch = patch(
