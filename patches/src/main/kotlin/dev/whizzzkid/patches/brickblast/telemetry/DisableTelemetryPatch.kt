@@ -16,7 +16,6 @@ private val TELEMETRY_SDK_PACKAGES = listOf(
     "com.google.firebase.perf.",
     "com.google.firebase.sessions.",
     "com.google.android.gms.measurement.",
-    "com.google.android.datatransport.",
 )
 
 private val TELEMETRY_SDK_DESCRIPTORS = TELEMETRY_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -38,11 +37,8 @@ private val TELEMETRY_VOID_METHODS = setOf(
     "setUserId",
     "setAnalyticsCollectionEnabled",
     "recordException",
-    "log",
     "sendUnsentReports",
     "setCrashlyticsCollectionEnabled",
-    "schedule",
-    "send",
 )
 
 private val TELEMETRY_FALSE_METHODS = setOf(
@@ -53,7 +49,8 @@ private val TELEMETRY_FALSE_METHODS = setOf(
 
 /**
  * Disables analytics, crash reporting, and telemetry uploads (Firebase Analytics,
- * Crashlytics, Measurement, and DataTransport) in Brick Blast.
+ * Crashlytics, Performance, Sessions, and GMS Measurement) in Brick Blast while keeping
+ * `FirebaseInitProvider` intact so startup does not throw.
  */
 @Suppress("unused")
 val disableTelemetryPatch = patch(
@@ -65,7 +62,12 @@ val disableTelemetryPatch = patch(
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
-            removeManifestComponentsByPrefix(manifest, TELEMETRY_SDK_PACKAGES)
+            // Strip only background services/receivers; keep FirebaseInitProvider so boot never throws.
+            removeManifestComponentsByPrefix(
+                manifest = manifest,
+                classPrefixes = TELEMETRY_SDK_PACKAGES,
+                componentTags = listOf("service", "receiver"),
+            )
             setApplicationMetaData(manifest, TELEMETRY_OPT_OUT_META_DATA)
         }
 

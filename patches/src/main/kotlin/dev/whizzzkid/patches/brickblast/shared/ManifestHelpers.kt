@@ -5,7 +5,11 @@ import app.morphe.patcher.xml.ResourceXml
 private const val ANDROID_NAME = "android:name"
 private const val ANDROID_VALUE = "android:value"
 
-private val COMPONENT_TAGS = listOf("activity", "service", "receiver", "provider")
+/**
+ * Default component tags safe to strip without breaking ContentProvider-based SDK initialization
+ * (e.g., `FirebaseInitProvider` or `MobileAdsInitProvider`).
+ */
+internal val DEFAULT_SAFE_COMPONENT_TAGS = listOf("activity", "service", "receiver")
 
 /**
  * Removes `<uses-permission>` entries from [manifest] whose `android:name` matches [permissions].
@@ -21,16 +25,24 @@ internal fun removeManifestPermissions(manifest: ResourceXml, permissions: Set<S
 }
 
 /**
- * Removes application component declarations (`activity`, `service`, `receiver`, `provider`)
- * from [manifest] whose `android:name` starts with any prefix in [classPrefixes].
+ * Removes application component declarations matching [componentTags] from [manifest] whose
+ * `android:name` starts with any prefix in [classPrefixes].
+ *
+ * By default, `<provider>` declarations are preserved so initialization providers do not throw
+ * startup exceptions when SDK singletons are queried during boot.
  *
  * @param manifest Open `AndroidManifest.xml` resource document to mutate in place.
  * @param classPrefixes Java package or class name prefixes (dot-separated) to remove.
+ * @param componentTags Manifest tags under `<application>` to inspect.
  */
-internal fun removeManifestComponentsByPrefix(manifest: ResourceXml, classPrefixes: List<String>) {
+internal fun removeManifestComponentsByPrefix(
+    manifest: ResourceXml,
+    classPrefixes: List<String>,
+    componentTags: List<String> = DEFAULT_SAFE_COMPONENT_TAGS,
+) {
     val application = manifest.elements("application").firstOrNull() ?: return
 
-    for (tag in COMPONENT_TAGS) {
+    for (tag in componentTags) {
         application.children(tag)
             .filter { component ->
                 val componentName = component.attribute(ANDROID_NAME).orEmpty()
