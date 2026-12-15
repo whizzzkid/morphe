@@ -1,4 +1,4 @@
-package app.template.extension;
+package dev.whizzzkid.extension;
 
 @SuppressWarnings("unused")
 public class ExamplePatch {
