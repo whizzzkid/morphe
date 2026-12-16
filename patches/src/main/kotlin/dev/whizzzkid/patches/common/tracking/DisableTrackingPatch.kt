@@ -35,10 +35,12 @@ private val APPLOVIN_CMP_DESCRIPTORS = listOf("Lcom/applovin/")
 private const val UMP_CONSENT_NOT_REQUIRED = 1
 
 /**
- * Manifest `<meta-data>` flags that opt out of Facebook SDK, Google Ads ID, and Firebase Analytics.
+ * Manifest `<meta-data>` flags that opt out of Facebook AppEvents, Google Ads ID, and Firebase Analytics.
+ *
+ * Intentionally preserves `com.facebook.sdk.AutoInitEnabled` so apps using Facebook Login do not
+ * crash on startup with `FacebookSdkNotInitializedException`.
  */
 private val TRACKING_OPT_OUT_META_DATA = mapOf(
-    "com.facebook.sdk.AutoInitEnabled" to "false",
     "com.facebook.sdk.AutoLogAppEventsEnabled" to "false",
     "com.facebook.sdk.AdvertiserIDCollectionEnabled" to "false",
     "google_analytics_adid_collection_enabled" to "false",
