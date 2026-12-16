@@ -1,0 +1,137 @@
+package dev.whizzzkid.patches.common.tracking
+
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
+import dev.whizzzkid.patches.shared.Constants.SUPPORTED_APPS
+import dev.whizzzkid.patches.shared.neutralizeSdkMethods
+import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
+import dev.whizzzkid.patches.shared.setApplicationMetaData
+
+/**
+ * Java package prefixes of attribution, user-tracking, and analytics SDKs safe to neutralize
+ * without deadlocking boot-time listeners (e.g., InstallReferrerClient or AdvertisingIdClient).
+ */
+private val TRACKING_SDK_PACKAGES = listOf(
+    "com.adjust.sdk.",
+    "com.appsflyer.",
+    "com.facebook.appevents.",
+    "com.iab.omid.",
+    "com.amazonaws.mobileconnectors.pinpoint.",
+    "com.amazonaws.mobileconnectors.amazonmobileanalytics.",
+    "com.amplifyframework.analytics.",
+    "com.google.firebase.analytics.",
+    "com.google.android.gms.measurement.",
+)
+
+private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
+
+private val UMP_SDK_DESCRIPTORS = listOf("Lcom/google/android/ump/")
+private val APPLOVIN_CMP_DESCRIPTORS = listOf("Lcom/applovin/")
+
+/**
+ * Google UMP `ConsentInformation.ConsentStatus.NOT_REQUIRED` value so `loadAndShowConsentFormIfRequired`
+ * completes immediately without showing a data-collection consent banner.
+ */
+private const val UMP_CONSENT_NOT_REQUIRED = 1
+
+/**
+ * Manifest `<meta-data>` flags that opt out of Facebook AppEvents, Google Ads ID, and Firebase Analytics.
+ *
+ * Intentionally preserves `com.facebook.sdk.AutoInitEnabled` so apps using Facebook Login do not
+ * crash on startup with `FacebookSdkNotInitializedException`.
+ */
+private val TRACKING_OPT_OUT_META_DATA = mapOf(
+    "com.facebook.sdk.AutoLogAppEventsEnabled" to "false",
+    "com.facebook.sdk.AdvertiserIDCollectionEnabled" to "false",
+    "google_analytics_adid_collection_enabled" to "false",
+    "google_analytics_ssaid_collection_enabled" to "false",
+    "google_analytics_default_allow_ad_personalization_signals" to "false",
+    "firebase_analytics_collection_deactivated" to "true",
+    "firebase_analytics_collection_enabled" to "false",
+)
+
+/**
+ * Fire-and-forget attribution and analytics upload methods (excludes lifecycle and async connection hooks).
+ */
+private val TRACKING_VOID_METHODS = setOf(
+    "trackEvent",
+    "trackAdRevenue",
+    "trackPlayStoreSubscription",
+    "trackThirdPartySharing",
+    "trackMeasurementConsent",
+    "logEvent",
+    "logPurchase",
+    "setUserProperty",
+    "setUserId",
+    "setAnalyticsCollectionEnabled",
+    "recordEvent",
+    "submitEvents",
+    "activateApp",
+    "flush",
+    "sendFirstPackages",
+    "sendPushNotificationData",
+    "sendLocation",
+)
+
+private val TRACKING_FALSE_METHODS = setOf(
+    "isEnabled",
+    "isActive",
+    "getAutoLogAppEventsEnabled",
+    "getAdvertiserIDCollectionEnabled",
+)
+
+private val UMP_FALSE_METHODS = setOf(
+    "isConsentFormAvailable",
+    "canRequestAds",
+)
+
+private val UMP_INT_RETURNS = mapOf(
+    "getConsentStatus" to UMP_CONSENT_NOT_REQUIRED,
+)
+
+private val APPLOVIN_CMP_FALSE_METHODS = setOf(
+    "hasSupportedCmp",
+    "hasUserConsent",
+)
+
+/**
+ * Disables attribution, analytics, user-tracking SDKs, and UMP/CMP data-collection consent
+ * banners across all supported apps.
+ */
+@Suppress("unused")
+val disableTrackingPatch = patch(
+    name = "Disable tracking & analytics",
+    description = "Disables attribution, analytics SDKs, and data-collection consent banners.",
+    default = true,
+) {
+    compatibleWith(*SUPPORTED_APPS)
+
+    execute {
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            // Strip only background services/receivers; keep ContentProviders so startup never throws.
+            removeManifestComponentsByPrefix(
+                manifest = manifest,
+                classPrefixes = TRACKING_SDK_PACKAGES,
+                componentTags = listOf("service", "receiver"),
+            )
+            setApplicationMetaData(manifest, TRACKING_OPT_OUT_META_DATA)
+        }
+
+        neutralizeSdkMethods(
+            descriptorPrefixes = TRACKING_SDK_DESCRIPTORS,
+            voidMethodNames = TRACKING_VOID_METHODS,
+            falseMethodNames = TRACKING_FALSE_METHODS,
+        )
+
+        // Bypass Google UMP and AppLovin CMP data-collection banners while keeping callbacks intact.
+        neutralizeSdkMethods(
+            descriptorPrefixes = UMP_SDK_DESCRIPTORS,
+            falseMethodNames = UMP_FALSE_METHODS,
+            intMethodReturnValues = UMP_INT_RETURNS,
+        )
+        neutralizeSdkMethods(
+            descriptorPrefixes = APPLOVIN_CMP_DESCRIPTORS,
+            falseMethodNames = APPLOVIN_CMP_FALSE_METHODS,
+        )
+    }
+}

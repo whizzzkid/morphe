@@ -1,4 +1,17 @@
+<p align="center">
+  <img src="patches-bundle.png" width="180" alt="wk-morphe">
+</p>
+
 # 👋🧩 wk-morphe
+
+<p align="center">
+  <a href="https://github.com/whizzzkid/morphe/releases"><img src="https://img.shields.io/github/v/release/whizzzkid/morphe?include_prereleases&style=for-the-badge" alt="Latest Release"></a>
+  <a href="https://github.com/whizzzkid/morphe/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/whizzzkid/morphe/ci.yml?style=for-the-badge&label=CI" alt="CI Status"></a>
+  <a href="https://github.com/whizzzkid/morphe/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/whizzzkid/morphe/release.yml?branch=dev&style=for-the-badge&label=Release" alt="Release Status"></a>
+  <a href="https://github.com/whizzzkid/morphe/blob/main/LICENSE"><img src="https://img.shields.io/github/license/whizzzkid/morphe?style=for-the-badge" alt="License"></a>
+  <a href="https://github.com/whizzzkid/morphe/stargazers"><img src="https://img.shields.io/github/stars/whizzzkid/morphe?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://github.com/whizzzkid/morphe/issues"><img src="https://img.shields.io/github/issues/whizzzkid/morphe?style=for-the-badge" alt="GitHub Issues"></a>
+</p>
 
 Custom Android app patches compatible with [Morphe](https://github.com/MorpheApp).
 
@@ -18,20 +31,12 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
+> **[v1.0.0-dev.4](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END
-     comment blocks entirely. -->
-
-### Pending first release
-
-A list of patches will automatically appear here after the first release is created by
-[release.yml](.github/workflows/release.yml).
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Blind**](PATCHES.md#blind-comteamblindblind) | 5 | `3.99.1` | [`com.teamblind.blind`](https://play.google.com/store/apps/details?id=com.teamblind.blind) |
+| 2 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 4 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Development

@@ -1,0 +1,24 @@
+## [1.0.0-dev.4](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* Prevent Blind startup crash and append Morphe to cloned app name ([26b3ab1](https://github.com/whizzzkid/morphe/commit/26b3ab1580068cb446c0abad06fb8e4a1508f8e3))
+
+## [1.0.0-dev.3](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-16)
+
+### ✨ New Features
+
+* Add ad, analytics, and telemetry removal patches for Blind v3.99.1 ([7df99ed](https://github.com/whizzzkid/morphe/commit/7df99ed1530dbdb39dd7c630bed37a163fc729e8))
+* Unify shared patches across apps and add Change package name patch ([c840ae8](https://github.com/whizzzkid/morphe/commit/c840ae818ee6b453dc795ee020a64ae5fd5eb053))
+
+## [1.0.0-dev.2](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* Prevent Brick Blast boot hang and bypass UMP/CMP consent banners ([1f672a3](https://github.com/whizzzkid/morphe/commit/1f672a3da7df562924f136670d35410af617eea4))
+
+## 1.0.0-dev.1 (2026-12-15)
+
+### ✨ New Features
+
+* Add ad, tracking, and telemetry removal patches for Brick Blast v1.11.0 ([2daabcc](https://github.com/whizzzkid/morphe/commit/2daabcc5194ec857715b816aeeeb3cb7accad9b2))
