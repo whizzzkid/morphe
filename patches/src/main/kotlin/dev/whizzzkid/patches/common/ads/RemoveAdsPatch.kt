@@ -1,14 +1,14 @@
-package dev.whizzzkid.patches.brickblast.ads
+package dev.whizzzkid.patches.common.ads
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import dev.whizzzkid.patches.brickblast.shared.neutralizeSdkMethods
-import dev.whizzzkid.patches.brickblast.shared.removeManifestComponentsByPrefix
-import dev.whizzzkid.patches.brickblast.shared.removeManifestPermissions
-import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_BRICK_BLAST
+import dev.whizzzkid.patches.shared.Constants.SUPPORTED_APPS
+import dev.whizzzkid.patches.shared.neutralizeSdkMethods
+import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
+import dev.whizzzkid.patches.shared.removeManifestPermissions
 
 /**
- * Advertising permissions declared by Brick Blast and its bundled ad mediation SDKs.
+ * Advertising permissions declared by supported apps and their bundled ad mediation SDKs.
  */
 private val AD_PERMISSIONS = setOf(
     "com.google.android.gms.permission.AD_ID",
@@ -18,7 +18,7 @@ private val AD_PERMISSIONS = setOf(
 )
 
 /**
- * Java package prefixes of ad mediation and ad network SDKs bundled in Brick Blast.
+ * Java package prefixes of ad network, mediation, and header-bidding SDKs across supported apps.
  */
 private val AD_SDK_PACKAGES = listOf(
     "com.applovin.",
@@ -41,6 +41,7 @@ private val AD_SDK_PACKAGES = listOf(
     "io.presage.",
     "com.ogury.",
     "com.bytedance.sdk.openadsdk.",
+    "org.prebid.mobile.",
     "net.pubnative.",
     "com.smaato.",
     "tv.superawesome.",
@@ -48,21 +49,24 @@ private val AD_SDK_PACKAGES = listOf(
     "com.vungle.",
     "com.yandex.mobile.ads.",
     "jp.maio.",
+    "com.iab.omid.",
 )
 
 private val AD_SDK_DESCRIPTORS = AD_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
 
 /**
- * Non-blocking banner presentation methods safe to short-circuit without stalling boot callbacks.
+ * Non-blocking banner and header-bidding refresh methods safe to short-circuit without stalling boot.
  */
 private val AD_VOID_METHODS = setOf(
     "loadBanner",
     "showBanner",
     "startAutoRefresh",
+    "fetchDemand",
+    "autoRefresh",
 )
 
 /**
- * Ad readiness checks forced to `false` so the game skips fullscreen and app-open ad flows cleanly.
+ * Ad readiness checks forced to `false` so apps skip displaying ad units cleanly.
  */
 private val AD_FALSE_METHODS = setOf(
     "isReady",
@@ -75,16 +79,16 @@ private val AD_FALSE_METHODS = setOf(
 )
 
 /**
- * Removes ads in Brick Blast by stripping ad permissions and ad activities while forcing ad
- * readiness checks to `false`, preserving SDK initialization callbacks so boot does not stall.
+ * Removes ads across supported apps by stripping ad permissions and ad activities while forcing
+ * ad readiness checks to `false`, preserving SDK initialization providers and async boot callbacks.
  */
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
-    description = "Disables ad display and ad activities in Brick Blast without blocking boot callbacks.",
+    description = "Disables ad display, header bidding, and ad activities without blocking boot callbacks.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_BRICK_BLAST)
+    compatibleWith(*SUPPORTED_APPS)
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
