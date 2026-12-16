@@ -1,4 +1,17 @@
+<p align="center">
+  <img src="patches-bundle.png" width="180" alt="wk-morphe">
+</p>
+
 # 👋🧩 wk-morphe
+
+<p align="center">
+  <a href="https://github.com/whizzzkid/morphe/releases"><img src="https://img.shields.io/github/v/release/whizzzkid/morphe?include_prereleases&style=for-the-badge" alt="Latest Release"></a>
+  <a href="https://github.com/whizzzkid/morphe/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/whizzzkid/morphe/ci.yml?style=for-the-badge&label=CI" alt="CI Status"></a>
+  <a href="https://github.com/whizzzkid/morphe/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/whizzzkid/morphe/release.yml?branch=dev&style=for-the-badge&label=Release" alt="Release Status"></a>
+  <a href="https://github.com/whizzzkid/morphe/blob/main/LICENSE"><img src="https://img.shields.io/github/license/whizzzkid/morphe?style=for-the-badge" alt="License"></a>
+  <a href="https://github.com/whizzzkid/morphe/stargazers"><img src="https://img.shields.io/github/stars/whizzzkid/morphe?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://github.com/whizzzkid/morphe/issues"><img src="https://img.shields.io/github/issues/whizzzkid/morphe?style=for-the-badge" alt="GitHub Issues"></a>
+</p>
 
 Custom Android app patches compatible with [Morphe](https://github.com/MorpheApp).
 
