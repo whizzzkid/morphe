@@ -16,19 +16,19 @@ import com.android.tools.smali.dexlib2.iface.Method
  * @param descriptorPrefixes Dalvik class descriptor prefixes (e.g., `"Lcom/applovin/"`) to target.
  * @param voidMethodNames Names of `void`-returning methods to short-circuit with `return-void`.
  * @param falseMethodNames Names of `boolean`-returning methods to short-circuit with `false`.
- * @param nullMethodNames Names of object-returning methods (`L...;`) to short-circuit with `null`.
+ * @param intMethodReturnValues Map of `int`-returning method names to constant `Int` return values.
  */
 internal fun neutralizeSdkMethods(
     descriptorPrefixes: List<String>,
     voidMethodNames: Set<String> = emptySet(),
     falseMethodNames: Set<String> = emptySet(),
-    nullMethodNames: Set<String> = emptySet(),
+    intMethodReturnValues: Map<String, Int> = emptyMap(),
 ) {
     val matchingClasses = mutableListOf<ClassDef>()
     classDefForEach { classDef ->
         if (descriptorPrefixes.any { prefix -> classDef.type.startsWith(prefix) }) {
             val hasTarget = classDef.methods.any { method ->
-                isPatchableMethod(method, voidMethodNames, falseMethodNames, nullMethodNames)
+                isPatchableMethod(method, voidMethodNames, falseMethodNames, intMethodReturnValues)
             }
             if (hasTarget) {
                 matchingClasses.add(classDef)
@@ -45,8 +45,8 @@ internal fun neutralizeSdkMethods(
                     mutableMethod.returnEarly()
                 mutableMethod.returnType == "Z" && mutableMethod.name in falseMethodNames ->
                     mutableMethod.returnEarly(false)
-                mutableMethod.returnType.startsWith("L") && mutableMethod.name in nullMethodNames ->
-                    mutableMethod.returnEarly(null)
+                mutableMethod.returnType == "I" && mutableMethod.name in intMethodReturnValues ->
+                    mutableMethod.returnEarly(intMethodReturnValues.getValue(mutableMethod.name))
             }
         }
     }
@@ -60,12 +60,12 @@ private fun isPatchableMethod(
     method: Method,
     voidMethodNames: Set<String>,
     falseMethodNames: Set<String>,
-    nullMethodNames: Set<String>,
+    intMethodReturnValues: Map<String, Int>,
 ): Boolean {
     if (!isConcreteNonConstructor(method)) return false
     return (method.returnType == "V" && method.name in voidMethodNames) ||
         (method.returnType == "Z" && method.name in falseMethodNames) ||
-        (method.returnType.startsWith("L") && method.name in nullMethodNames)
+        (method.returnType == "I" && method.name in intMethodReturnValues)
 }
 
 /**
