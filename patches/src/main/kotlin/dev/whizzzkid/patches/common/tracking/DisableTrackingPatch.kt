@@ -1,20 +1,26 @@
-package dev.whizzzkid.patches.brickblast.tracking
+package dev.whizzzkid.patches.common.tracking
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_BRICK_BLAST
+import dev.whizzzkid.patches.shared.Constants.SUPPORTED_APPS
 import dev.whizzzkid.patches.shared.neutralizeSdkMethods
 import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
 import dev.whizzzkid.patches.shared.setApplicationMetaData
 
 /**
- * Java package prefixes of attribution and user-tracking SDKs safe to neutralize without
- * deadlocking boot-time listeners (such as InstallReferrerClient or AdvertisingIdClient).
+ * Java package prefixes of attribution, user-tracking, and analytics SDKs safe to neutralize
+ * without deadlocking boot-time listeners (e.g., InstallReferrerClient or AdvertisingIdClient).
  */
 private val TRACKING_SDK_PACKAGES = listOf(
     "com.adjust.sdk.",
+    "com.appsflyer.",
     "com.facebook.appevents.",
     "com.iab.omid.",
+    "com.amazonaws.mobileconnectors.pinpoint.",
+    "com.amazonaws.mobileconnectors.amazonmobileanalytics.",
+    "com.amplifyframework.analytics.",
+    "com.google.firebase.analytics.",
+    "com.google.android.gms.measurement.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -24,12 +30,12 @@ private val APPLOVIN_CMP_DESCRIPTORS = listOf("Lcom/applovin/")
 
 /**
  * Google UMP `ConsentInformation.ConsentStatus.NOT_REQUIRED` value so `loadAndShowConsentFormIfRequired`
- * completes immediately without showing the data-collection consent banner.
+ * completes immediately without showing a data-collection consent banner.
  */
 private const val UMP_CONSENT_NOT_REQUIRED = 1
 
 /**
- * Manifest `<meta-data>` flags that disable Facebook SDK auto-init/logging and Google Ads ID collection.
+ * Manifest `<meta-data>` flags that opt out of Facebook SDK, Google Ads ID, and Firebase Analytics.
  */
 private val TRACKING_OPT_OUT_META_DATA = mapOf(
     "com.facebook.sdk.AutoInitEnabled" to "false",
@@ -38,10 +44,12 @@ private val TRACKING_OPT_OUT_META_DATA = mapOf(
     "google_analytics_adid_collection_enabled" to "false",
     "google_analytics_ssaid_collection_enabled" to "false",
     "google_analytics_default_allow_ad_personalization_signals" to "false",
+    "firebase_analytics_collection_deactivated" to "true",
+    "firebase_analytics_collection_enabled" to "false",
 )
 
 /**
- * Fire-and-forget attribution/event upload methods (excludes lifecycle and async connection hooks).
+ * Fire-and-forget attribution and analytics upload methods (excludes lifecycle and async connection hooks).
  */
 private val TRACKING_VOID_METHODS = setOf(
     "trackEvent",
@@ -51,9 +59,16 @@ private val TRACKING_VOID_METHODS = setOf(
     "trackMeasurementConsent",
     "logEvent",
     "logPurchase",
+    "setUserProperty",
+    "setUserId",
+    "setAnalyticsCollectionEnabled",
+    "recordEvent",
+    "submitEvents",
     "activateApp",
     "flush",
     "sendFirstPackages",
+    "sendPushNotificationData",
+    "sendLocation",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(
@@ -78,19 +93,20 @@ private val APPLOVIN_CMP_FALSE_METHODS = setOf(
 )
 
 /**
- * Disables attribution, user-tracking SDKs (Adjust, Facebook AppEvents, IAB OMID),
- * and UMP/CMP data-collection consent banners in Brick Blast.
+ * Disables attribution, analytics, user-tracking SDKs, and UMP/CMP data-collection consent
+ * banners across all supported apps.
  */
 @Suppress("unused")
 val disableTrackingPatch = patch(
-    name = "Disable tracking",
-    description = "Disables attribution, user-tracking SDKs, and data-collection consent banners in Brick Blast.",
+    name = "Disable tracking & analytics",
+    description = "Disables attribution, analytics SDKs, and data-collection consent banners.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_BRICK_BLAST)
+    compatibleWith(*SUPPORTED_APPS)
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
+            // Strip only background services/receivers; keep ContentProviders so startup never throws.
             removeManifestComponentsByPrefix(
                 manifest = manifest,
                 classPrefixes = TRACKING_SDK_PACKAGES,

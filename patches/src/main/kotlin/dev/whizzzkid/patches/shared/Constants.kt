@@ -37,4 +37,12 @@ object Constants {
             AppTarget(version = "3.99.1"),
         ),
     )
+
+    /**
+     * All supported app targets shared by reusable common patches.
+     */
+    val SUPPORTED_APPS = arrayOf(
+        COMPATIBILITY_BRICK_BLAST,
+        COMPATIBILITY_BLIND,
+    )
 }

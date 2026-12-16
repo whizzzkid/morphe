@@ -1,44 +1,39 @@
-package dev.whizzzkid.patches.brickblast.telemetry
+package dev.whizzzkid.patches.common.telemetry
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_BRICK_BLAST
+import dev.whizzzkid.patches.shared.Constants.SUPPORTED_APPS
 import dev.whizzzkid.patches.shared.neutralizeSdkMethods
 import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
 import dev.whizzzkid.patches.shared.setApplicationMetaData
 
 /**
- * Java package prefixes of analytics, crash reporting, and telemetry SDKs bundled in Brick Blast.
+ * Java package prefixes of crash reporting and performance telemetry SDKs across supported apps.
  */
 private val TELEMETRY_SDK_PACKAGES = listOf(
-    "com.google.firebase.analytics.",
     "com.google.firebase.crashlytics.",
     "com.google.firebase.perf.",
     "com.google.firebase.sessions.",
-    "com.google.android.gms.measurement.",
 )
 
 private val TELEMETRY_SDK_DESCRIPTORS = TELEMETRY_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
 
 /**
- * Manifest `<meta-data>` flags that deactivate Firebase Analytics, Crashlytics, and Performance collection.
+ * Manifest `<meta-data>` flags that deactivate Crashlytics and Firebase Performance collection.
  */
 private val TELEMETRY_OPT_OUT_META_DATA = mapOf(
-    "firebase_analytics_collection_deactivated" to "true",
-    "firebase_analytics_collection_enabled" to "false",
     "firebase_crashlytics_collection_enabled" to "false",
     "firebase_performance_collection_enabled" to "false",
     "firebase_performance_collection_deactivated" to "true",
 )
 
 private val TELEMETRY_VOID_METHODS = setOf(
-    "logEvent",
-    "setUserProperty",
-    "setUserId",
-    "setAnalyticsCollectionEnabled",
     "recordException",
     "sendUnsentReports",
     "setCrashlyticsCollectionEnabled",
+    "setCustomKey",
+    "setCustomKeys",
+    "setUserId",
 )
 
 private val TELEMETRY_FALSE_METHODS = setOf(
@@ -48,17 +43,16 @@ private val TELEMETRY_FALSE_METHODS = setOf(
 )
 
 /**
- * Disables analytics, crash reporting, and telemetry uploads (Firebase Analytics,
- * Crashlytics, Performance, Sessions, and GMS Measurement) in Brick Blast while keeping
- * `FirebaseInitProvider` intact so startup does not throw.
+ * Disables crash reporting and telemetry uploads (Firebase Crashlytics, Performance, and Sessions)
+ * across all supported apps while keeping `FirebaseInitProvider` intact so startup does not throw.
  */
 @Suppress("unused")
 val disableTelemetryPatch = patch(
     name = "Disable telemetry",
-    description = "Disables Firebase Analytics, Crashlytics, and telemetry reporting in Brick Blast.",
+    description = "Disables Firebase Crashlytics, Performance, and session telemetry reporting.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_BRICK_BLAST)
+    compatibleWith(*SUPPORTED_APPS)
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
