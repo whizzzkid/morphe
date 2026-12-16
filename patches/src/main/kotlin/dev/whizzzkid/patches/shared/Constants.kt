@@ -22,4 +22,19 @@ object Constants {
             AppTarget(version = "1.11.0"),
         ),
     )
+
+    /**
+     * Compatibility metadata for Blind - Professional Community by TeamBlind.
+     *
+     * Distributed as an XAPK bundle on Uptodown.
+     */
+    val COMPATIBILITY_BLIND = Compatibility(
+        name = "Blind",
+        packageName = "com.teamblind.blind",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xE53935,
+        targets = listOf(
+            AppTarget(version = "3.99.1"),
+        ),
+    )
 }

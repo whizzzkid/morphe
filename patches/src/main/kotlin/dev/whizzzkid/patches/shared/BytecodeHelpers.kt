@@ -1,4 +1,4 @@
-package dev.whizzzkid.patches.brickblast.shared
+package dev.whizzzkid.patches.shared
 
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy

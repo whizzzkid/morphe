@@ -2,10 +2,10 @@ package dev.whizzzkid.patches.brickblast.ads
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import dev.whizzzkid.patches.brickblast.shared.neutralizeSdkMethods
-import dev.whizzzkid.patches.brickblast.shared.removeManifestComponentsByPrefix
-import dev.whizzzkid.patches.brickblast.shared.removeManifestPermissions
 import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_BRICK_BLAST
+import dev.whizzzkid.patches.shared.neutralizeSdkMethods
+import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
+import dev.whizzzkid.patches.shared.removeManifestPermissions
 
 /**
  * Advertising permissions declared by Brick Blast and its bundled ad mediation SDKs.

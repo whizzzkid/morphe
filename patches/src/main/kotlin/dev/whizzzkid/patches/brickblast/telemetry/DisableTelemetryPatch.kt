@@ -2,10 +2,10 @@ package dev.whizzzkid.patches.brickblast.telemetry
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import dev.whizzzkid.patches.brickblast.shared.neutralizeSdkMethods
-import dev.whizzzkid.patches.brickblast.shared.removeManifestComponentsByPrefix
-import dev.whizzzkid.patches.brickblast.shared.setApplicationMetaData
 import dev.whizzzkid.patches.shared.Constants.COMPATIBILITY_BRICK_BLAST
+import dev.whizzzkid.patches.shared.neutralizeSdkMethods
+import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
+import dev.whizzzkid.patches.shared.setApplicationMetaData
 
 /**
  * Java package prefixes of analytics, crash reporting, and telemetry SDKs bundled in Brick Blast.
