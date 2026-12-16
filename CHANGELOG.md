@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* Prevent Blind startup crash and append Morphe to cloned app name ([26b3ab1](https://github.com/whizzzkid/morphe/commit/26b3ab1580068cb446c0abad06fb8e4a1508f8e3))
+
 ## [1.0.0-dev.3](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-16)
 
 ### ✨ New Features
