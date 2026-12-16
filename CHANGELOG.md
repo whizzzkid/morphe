@@ -1,3 +1,10 @@
+## [1.0.0-dev.3](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-16)
+
+### ✨ New Features
+
+* Add ad, analytics, and telemetry removal patches for Blind v3.99.1 ([7df99ed](https://github.com/whizzzkid/morphe/commit/7df99ed1530dbdb39dd7c630bed37a163fc729e8))
+* Unify shared patches across apps and add Change package name patch ([c840ae8](https://github.com/whizzzkid/morphe/commit/c840ae818ee6b453dc795ee020a64ae5fd5eb053))
+
 ## [1.0.0-dev.2](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-16)
 
 ### 🐛 Bug Fixes

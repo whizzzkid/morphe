@@ -1,10 +1,85 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0-dev.2",
+  "version": "1.0.0-dev.3",
   "patches": [
     {
+      "name": "Change package name",
+      "description": "Changes the package name (default: <package>.morphe) to allow side-by-side installation without uninstalling the original app.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.easybrain.brick.balls.blast",
+          "name": "Brick Blast - Ball Breaker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1A237E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.11.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.teamblind.blind",
+          "name": "Blind",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.99.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Custom Android package name (letters, digits, underscores, dots). Leave as Default to append .morphe.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Default",
+          "values": {
+            "Default": "Default"
+          }
+        },
+        {
+          "key": "updatePermissions",
+          "title": "Update permissions",
+          "description": "Rename custom permissions declared by the app to avoid install conflicts.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "updateProviders",
+          "title": "Update providers",
+          "description": "Rename ContentProvider authorities to avoid INSTALL_FAILED_CONFLICTING_PROVIDER.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Disable telemetry",
-      "description": "Disables Firebase Analytics, Crashlytics, and telemetry reporting in Brick Blast.",
+      "description": "Disables Firebase Crashlytics, Performance, and session telemetry reporting.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -25,13 +100,31 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "com.teamblind.blind",
+          "name": "Blind",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.99.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
     },
     {
-      "name": "Disable tracking",
-      "description": "Disables attribution, user-tracking SDKs, and data-collection consent banners in Brick Blast.",
+      "name": "Disable tracking & analytics",
+      "description": "Disables attribution, analytics SDKs, and data-collection consent banners.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -46,6 +139,24 @@
           "targets": [
             {
               "version": "1.11.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.teamblind.blind",
+          "name": "Blind",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.99.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -58,7 +169,7 @@
     },
     {
       "name": "Remove ads",
-      "description": "Disables ad display and ad activities in Brick Blast without blocking boot callbacks.",
+      "description": "Disables ad display, header bidding, and ad activities without blocking boot callbacks.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -73,6 +184,24 @@
           "targets": [
             {
               "version": "1.11.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.teamblind.blind",
+          "name": "Blind",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.99.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
