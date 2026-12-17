@@ -24,21 +24,6 @@ object Constants {
     )
 
     /**
-     * Compatibility metadata for Blind - Professional Community by TeamBlind.
-     *
-     * Distributed as an XAPK bundle on Uptodown.
-     */
-    val COMPATIBILITY_BLIND = Compatibility(
-        name = "Blind",
-        packageName = "com.teamblind.blind",
-        apkFileType = ApkFileType.XAPK,
-        appIconColor = 0xE53935,
-        targets = listOf(
-            AppTarget(version = "3.99.1", minSdk = 28),
-        ),
-    )
-
-    /**
      * Compatibility metadata for HouseSigma: Canada Real Estate.
      *
      * Distributed as an XAPK bundle on Uptodown and APKPure.
@@ -88,7 +73,6 @@ object Constants {
      */
     val SUPPORTED_APPS = arrayOf(
         COMPATIBILITY_BRICK_BLAST,
-        COMPATIBILITY_BLIND,
         COMPATIBILITY_HOUSESIGMA,
         COMPATIBILITY_SHOPPERS_DRUG_MART,
         COMPATIBILITY_VESYNC,
