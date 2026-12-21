@@ -31,12 +31,13 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.4](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.5](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Blind**](PATCHES.md#blind-comteamblindblind) | 5 | `3.99.1` | [`com.teamblind.blind`](https://play.google.com/store/apps/details?id=com.teamblind.blind) |
-| 2 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 4 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
+| 1 | [**Blind**](PATCHES.md#blind-comteamblindblind) | 6 | `3.99.1` | [`com.teamblind.blind`](https://play.google.com/store/apps/details?id=com.teamblind.blind) |
+| 2 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 5 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
+| 3 | [**HouseSigma**](PATCHES.md#housesigma-comhousesigmaandroid) | 5 | `7.44.0` | [`com.housesigma.android`](https://play.google.com/store/apps/details?id=com.housesigma.android) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Development

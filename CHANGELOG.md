@@ -1,3 +1,9 @@
+## [1.0.0-dev.5](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-21)
+
+### ✨ New Features
+
+* Add HouseSigma v7.44.0 support and shared Sanitize share URLs patch ([3f04067](https://github.com/whizzzkid/morphe/commit/3f0406775f47beb5e8c9bd03cd84ed1a96b651ce))
+
 ## [1.0.0-dev.4](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-16)
 
 ### 🐛 Bug Fixes
