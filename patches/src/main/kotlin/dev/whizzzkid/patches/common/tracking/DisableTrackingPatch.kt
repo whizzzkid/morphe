@@ -25,6 +25,8 @@ private val TRACKING_SDK_PACKAGES = listOf(
     "com.google.android.gms.tagmanager.",
     "com.microsoft.clarity.",
     "com.microsoft.appcenter.analytics.",
+    "com.adobe.marketing.mobile.",
+    "com.sensorsdata.analytics.android.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -84,6 +86,22 @@ private val TRACKING_VOID_METHODS = setOf(
     "setCustomTag",
     "setCustomUserId",
     "setCustomSessionId",
+    "track",
+    "trackAction",
+    "trackState",
+    "collectPii",
+    "sendQueuedHits",
+    "trackAppInstall",
+    "trackInstallation",
+    "trackChannelEvent",
+    "trackViewScreen",
+    "trackViewAppClick",
+    "trackTimerEnd",
+    "profileSet",
+    "profileSetOnce",
+    "profileIncrement",
+    "profileAppend",
+    "flushSync",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(
