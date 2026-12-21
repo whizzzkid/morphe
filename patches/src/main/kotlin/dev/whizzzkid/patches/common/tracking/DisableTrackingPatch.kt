@@ -25,6 +25,10 @@ private val TRACKING_SDK_PACKAGES = listOf(
     "com.google.android.gms.tagmanager.",
     "com.microsoft.clarity.",
     "com.microsoft.appcenter.analytics.",
+    "com.snowplowanalytics.",
+    "com.salesforce.marketingcloud.",
+    "com.exacttarget.",
+    "org.altbeacon.beacon.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -56,7 +60,8 @@ private val TRACKING_OPT_OUT_META_DATA = mapOf(
 )
 
 /**
- * Fire-and-forget attribution and analytics upload methods (excludes lifecycle and async connection hooks).
+ * Fire-and-forget attribution, analytics, and beacon tracking methods (excludes lifecycle and async
+ * connection/initialization callbacks such as `MarketingCloudSdk.init` and `requestSdk`).
  */
 private val TRACKING_VOID_METHODS = setOf(
     "trackEvent",
@@ -64,11 +69,20 @@ private val TRACKING_VOID_METHODS = setOf(
     "trackPlayStoreSubscription",
     "trackThirdPartySharing",
     "trackMeasurementConsent",
+    "trackPageView",
+    "trackScreenView",
+    "trackStructuredEvent",
+    "trackSelfDescribingEvent",
+    "trackCartContents",
+    "trackCartConversion",
+    "trackInboxOpenEvent",
+    "trackMessageOpened",
     "logEvent",
     "logPurchase",
     "setUserProperty",
     "setUserId",
     "setAnalyticsCollectionEnabled",
+    "setAnalyticsEnabled",
     "recordEvent",
     "submitEvents",
     "activateApp",
@@ -84,11 +98,19 @@ private val TRACKING_VOID_METHODS = setOf(
     "setCustomTag",
     "setCustomUserId",
     "setCustomSessionId",
+    "startMonitoringBeaconsInRegion",
+    "startRangingBeaconsInRegion",
+    "startMonitoring",
+    "startRanging",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(
     "isEnabled",
     "isActive",
+    "isAnalyticsEnabled",
+    "isPiAnalyticsEnabled",
+    "isGeofenceMessagingEnabled",
+    "isProximityMessagingEnabled",
     "getAutoLogAppEventsEnabled",
     "getAdvertiserIDCollectionEnabled",
 )
