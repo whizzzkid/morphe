@@ -14,6 +14,7 @@ private val TELEMETRY_SDK_PACKAGES = listOf(
     "com.google.firebase.crashlytics.",
     "com.google.firebase.perf.",
     "com.google.firebase.sessions.",
+    "com.microsoft.appcenter.crashes.",
 )
 
 private val TELEMETRY_SDK_DESCRIPTORS = TELEMETRY_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -34,6 +35,7 @@ private val TELEMETRY_VOID_METHODS = setOf(
     "setCustomKey",
     "setCustomKeys",
     "setUserId",
+    "trackError",
 )
 
 private val TELEMETRY_FALSE_METHODS = setOf(

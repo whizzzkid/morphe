@@ -39,10 +39,26 @@ object Constants {
     )
 
     /**
+     * Compatibility metadata for HouseSigma: Canada Real Estate.
+     *
+     * Distributed as an XAPK bundle on Uptodown and APKPure.
+     */
+    val COMPATIBILITY_HOUSESIGMA = Compatibility(
+        name = "HouseSigma",
+        packageName = "com.housesigma.android",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x1E88E5,
+        targets = listOf(
+            AppTarget(version = "7.44.0"),
+        ),
+    )
+
+    /**
      * All supported app targets shared by reusable common patches.
      */
     val SUPPORTED_APPS = arrayOf(
         COMPATIBILITY_BRICK_BLAST,
         COMPATIBILITY_BLIND,
+        COMPATIBILITY_HOUSESIGMA,
     )
 }

@@ -21,6 +21,10 @@ private val TRACKING_SDK_PACKAGES = listOf(
     "com.amplifyframework.analytics.",
     "com.google.firebase.analytics.",
     "com.google.android.gms.measurement.",
+    "com.google.android.gms.analytics.",
+    "com.google.android.gms.tagmanager.",
+    "com.microsoft.clarity.",
+    "com.microsoft.appcenter.analytics.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
@@ -46,6 +50,7 @@ private val TRACKING_OPT_OUT_META_DATA = mapOf(
     "google_analytics_adid_collection_enabled" to "false",
     "google_analytics_ssaid_collection_enabled" to "false",
     "google_analytics_default_allow_ad_personalization_signals" to "false",
+    "google_analytics_automatic_screen_reporting_enabled" to "false",
     "firebase_analytics_collection_deactivated" to "true",
     "firebase_analytics_collection_enabled" to "false",
 )
@@ -71,6 +76,14 @@ private val TRACKING_VOID_METHODS = setOf(
     "sendFirstPackages",
     "sendPushNotificationData",
     "sendLocation",
+    "dispatchLocalHits",
+    "reportActivityStart",
+    "reportActivityStop",
+    "pushEvent",
+    "sendCustomEvent",
+    "setCustomTag",
+    "setCustomUserId",
+    "setCustomSessionId",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(
