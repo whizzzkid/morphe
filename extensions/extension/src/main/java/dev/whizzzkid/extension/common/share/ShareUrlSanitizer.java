@@ -25,6 +25,7 @@ public final class ShareUrlSanitizer {
         "hsa_",
         "mtm_",
         "pk_",
+        "sfmc_",
     };
 
     private static final Set<String> TRACKING_PARAM_NAMES = new HashSet<>(Arrays.asList(
@@ -55,7 +56,10 @@ public final class ShareUrlSanitizer {
         "_hsmi",
         "icid",
         "spm",
-        "scm"
+        "scm",
+        "srsltid",
+        "cmpid",
+        "s_cid"
     ));
 
     private ShareUrlSanitizer() {
