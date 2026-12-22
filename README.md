@@ -31,7 +31,7 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.6](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**21 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.7](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ Click the button below, or manually add this repository URL as a patch source in
 | 2 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 5 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
 | 3 | [**HouseSigma**](PATCHES.md#housesigma-comhousesigmaandroid) | 5 | `7.44.0` | [`com.housesigma.android`](https://play.google.com/store/apps/details?id=com.housesigma.android) |
 | 4 | [**Shoppers Drug Mart**](PATCHES.md#shoppers-drug-mart-comloblawshoppersdrugmart) | 5 | `26.10.23` | [`com.loblaw.shoppersdrugmart`](https://play.google.com/store/apps/details?id=com.loblaw.shoppersdrugmart) |
+| 5 | [**VeSync**](PATCHES.md#vesync-cometekcityvesyncplatform) | 5 | `6.0.30` | [`com.etekcity.vesyncplatform`](https://play.google.com/store/apps/details?id=com.etekcity.vesyncplatform) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Development

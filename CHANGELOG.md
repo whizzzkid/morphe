@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-22)
+
+### ✨ New Features
+
+* ✨ Add VeSync v6.0.30 support and extend shared tracking SDK coverage ([c3178bc](https://github.com/whizzzkid/morphe/commit/c3178bc4408e6981d3e3222be198f494061dc6c9))
+
 ## [1.0.0-dev.6](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-22)
 
 ### ✨ New Features
