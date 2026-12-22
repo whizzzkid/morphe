@@ -1,3 +1,9 @@
+## [1.0.0-dev.8](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* Remove incompatible Blind target and add pre-patch viability skills ([0127511](https://github.com/whizzzkid/morphe/commit/0127511f2e4c8165d5771f340d23a2e2b8d71c1d))
+
 ## [1.0.0-dev.7](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-22)
 
 ### ✨ New Features

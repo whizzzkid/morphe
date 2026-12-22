@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0-dev.7",
+  "version": "1.0.0-dev.8",
   "patches": [
     {
       "name": "Change package name",
@@ -22,24 +22,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -167,24 +149,6 @@
           ]
         },
         {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        },
-        {
           "packageName": "com.housesigma.android",
           "name": "HouseSigma",
           "description": null,
@@ -266,24 +230,6 @@
           ]
         },
         {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        },
-        {
           "packageName": "com.housesigma.android",
           "name": "HouseSigma",
           "description": null,
@@ -341,33 +287,6 @@
       "options": []
     },
     {
-      "name": "Preserve original signature",
-      "description": "Retains the original APK v1/v2 signature blocks so Blind passes startup certificate checks.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Remove ads",
       "description": "Disables ad display, header bidding, and ad activities without blocking boot callbacks.",
       "default": true,
@@ -387,24 +306,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -486,24 +387,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.teamblind.blind",
-          "name": "Blind",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#E53935",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.99.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
               "description": null
             }
           ]
