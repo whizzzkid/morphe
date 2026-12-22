@@ -21,6 +21,8 @@ import java.util.Locale
 
 private const val EXTENSION_DESCRIPTOR_PREFIX = "Ldev/whizzzkid/extension/"
 private const val SPOOFER_CLASS = "Ldev/whizzzkid/extension/common/integrity/PlayStoreInstallerSpoofer;"
+private const val SPOOFER_API30_CLASS =
+    "Ldev/whizzzkid/extension/common/integrity/PlayStoreInstallerSpoofer\$Api30;"
 private const val ANDROID_PACKAGE_MANAGER = "Landroid/content/pm/PackageManager;"
 private const val ANDROID_INSTALL_SOURCE_INFO = "Landroid/content/pm/InstallSourceInfo;"
 private const val JAVA_STRING = "Ljava/lang/String;"
@@ -47,7 +49,7 @@ private val INSTALLER_CALL_MAPPINGS = mapOf(
         parameterTypes = emptyList(),
         returnType = JAVA_STRING,
     ) to MethodCallSignature(
-        definingClass = SPOOFER_CLASS,
+        definingClass = SPOOFER_API30_CLASS,
         name = "getInstallingPackageName",
         parameterTypes = listOf(ANDROID_INSTALL_SOURCE_INFO),
         returnType = JAVA_STRING,
@@ -58,7 +60,7 @@ private val INSTALLER_CALL_MAPPINGS = mapOf(
         parameterTypes = emptyList(),
         returnType = JAVA_STRING,
     ) to MethodCallSignature(
-        definingClass = SPOOFER_CLASS,
+        definingClass = SPOOFER_API30_CLASS,
         name = "getInitiatingPackageName",
         parameterTypes = listOf(ANDROID_INSTALL_SOURCE_INFO),
         returnType = JAVA_STRING,
@@ -69,7 +71,7 @@ private val INSTALLER_CALL_MAPPINGS = mapOf(
         parameterTypes = emptyList(),
         returnType = JAVA_STRING,
     ) to MethodCallSignature(
-        definingClass = SPOOFER_CLASS,
+        definingClass = SPOOFER_API30_CLASS,
         name = "getOriginatingPackageName",
         parameterTypes = listOf(ANDROID_INSTALL_SOURCE_INFO),
         returnType = JAVA_STRING,
@@ -89,29 +91,40 @@ private val SECURITY_DIALOG_MARKERS = listOf(
 private val STRING_RESOURCE_PATHS = listOf(
     "res/values/strings.xml",
     "res/values-en/strings.xml",
+    "res/values-en-rUS/strings.xml",
 )
+
+private val WHITESPACE_REGEX = Regex("\\s+")
 
 /**
  * Android lifecycle callbacks that must never be short-circuited to avoid `SuperNotCalledException`.
  */
 private val PROTECTED_LIFECYCLE_METHODS = setOf(
     "onCreate",
+    "onPostCreate",
     "onStart",
     "onResume",
+    "onPostResume",
     "onPause",
     "onStop",
     "onDestroy",
+    "onDestroyView",
     "onRestart",
     "onAttach",
     "onDetach",
     "onCreateView",
     "onViewCreated",
+    "onViewStateRestored",
     "onActivityCreated",
     "onActivityResult",
     "onNewIntent",
     "onBackPressed",
     "attachBaseContext",
     "onConfigurationChanged",
+    "onLowMemory",
+    "onTrimMemory",
+    "onWindowFocusChanged",
+    "onRequestPermissionsResult",
     "onSaveInstanceState",
     "onRestoreInstanceState",
 )
@@ -149,7 +162,7 @@ private fun collectSecurityDialogResourceIds(): Set<Long> {
     for (resourcePath in STRING_RESOURCE_PATHS) {
         resourceXmlOrNull(resourcePath)?.use { strings ->
             strings.elements("string").forEach { element ->
-                val text = element.text.lowercase(Locale.ROOT)
+                val text = element.text.replace(WHITESPACE_REGEX, " ").lowercase(Locale.ROOT)
                 val name = element.attribute("name").orEmpty()
                 if (name.isEmpty()) return@forEach
                 if (SECURITY_DIALOG_MARKERS.any { marker -> marker in text } &&

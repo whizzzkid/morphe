@@ -32,41 +32,50 @@ public final class PlayStoreInstallerSpoofer {
     }
 
     /**
-     * Intercepts {@link InstallSourceInfo#getInstallingPackageName()} on Android 11+ (API 30+)
-     * and returns {@code "com.android.vending"}.
-     *
-     * @param installSourceInfo Target {@link InstallSourceInfo} instance.
-     * @return {@code "com.android.vending"}.
+     * Android 11+ (API 30+) hooks isolated in a separate class so loading
+     * {@link PlayStoreInstallerSpoofer} on API 26–29 never triggers ART soft-verification
+     * failures for {@link InstallSourceInfo}.
      */
+    @SuppressWarnings("unused")
     @TargetApi(Build.VERSION_CODES.R)
-    public static String getInstallingPackageName(InstallSourceInfo installSourceInfo) {
-        installSourceInfo.getInstallingPackageName();
-        return PLAY_STORE_PACKAGE;
-    }
+    public static final class Api30 {
+        private Api30() {
+        }
 
-    /**
-     * Intercepts {@link InstallSourceInfo#getInitiatingPackageName()} on Android 11+ (API 30+)
-     * and returns {@code "com.android.vending"}.
-     *
-     * @param installSourceInfo Target {@link InstallSourceInfo} instance.
-     * @return {@code "com.android.vending"}.
-     */
-    @TargetApi(Build.VERSION_CODES.R)
-    public static String getInitiatingPackageName(InstallSourceInfo installSourceInfo) {
-        installSourceInfo.getInitiatingPackageName();
-        return PLAY_STORE_PACKAGE;
-    }
+        /**
+         * Intercepts {@link InstallSourceInfo#getInstallingPackageName()} on Android 11+ (API 30+)
+         * and returns {@code "com.android.vending"}.
+         *
+         * @param installSourceInfo Target {@link InstallSourceInfo} instance.
+         * @return {@code "com.android.vending"}.
+         */
+        public static String getInstallingPackageName(InstallSourceInfo installSourceInfo) {
+            installSourceInfo.getInstallingPackageName();
+            return PLAY_STORE_PACKAGE;
+        }
 
-    /**
-     * Intercepts {@link InstallSourceInfo#getOriginatingPackageName()} on Android 11+ (API 30+)
-     * and returns {@code "com.android.vending"}.
-     *
-     * @param installSourceInfo Target {@link InstallSourceInfo} instance.
-     * @return {@code "com.android.vending"}.
-     */
-    @TargetApi(Build.VERSION_CODES.R)
-    public static String getOriginatingPackageName(InstallSourceInfo installSourceInfo) {
-        installSourceInfo.getOriginatingPackageName();
-        return PLAY_STORE_PACKAGE;
+        /**
+         * Intercepts {@link InstallSourceInfo#getInitiatingPackageName()} on Android 11+ (API 30+)
+         * and returns {@code "com.android.vending"}.
+         *
+         * @param installSourceInfo Target {@link InstallSourceInfo} instance.
+         * @return {@code "com.android.vending"}.
+         */
+        public static String getInitiatingPackageName(InstallSourceInfo installSourceInfo) {
+            installSourceInfo.getInitiatingPackageName();
+            return PLAY_STORE_PACKAGE;
+        }
+
+        /**
+         * Intercepts {@link InstallSourceInfo#getOriginatingPackageName()} on Android 11+ (API 30+)
+         * and returns {@code "com.android.vending"}.
+         *
+         * @param installSourceInfo Target {@link InstallSourceInfo} instance.
+         * @return {@code "com.android.vending"}.
+         */
+        public static String getOriginatingPackageName(InstallSourceInfo installSourceInfo) {
+            installSourceInfo.getOriginatingPackageName();
+            return PLAY_STORE_PACKAGE;
+        }
     }
 }
