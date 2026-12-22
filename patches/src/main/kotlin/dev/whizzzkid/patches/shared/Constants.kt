@@ -54,11 +54,27 @@ object Constants {
     )
 
     /**
+     * Compatibility metadata for Shoppers Drug Mart by Loblaw Companies.
+     *
+     * Distributed as an XAPK bundle on Uptodown (Android 8.0+ / API 26).
+     */
+    val COMPATIBILITY_SHOPPERS_DRUG_MART = Compatibility(
+        name = "Shoppers Drug Mart",
+        packageName = "com.loblaw.shoppersdrugmart",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xE31837,
+        targets = listOf(
+            AppTarget(version = "26.10.23", minSdk = 26),
+        ),
+    )
+
+    /**
      * All supported app targets shared by reusable common patches.
      */
     val SUPPORTED_APPS = arrayOf(
         COMPATIBILITY_BRICK_BLAST,
         COMPATIBILITY_BLIND,
         COMPATIBILITY_HOUSESIGMA,
+        COMPATIBILITY_SHOPPERS_DRUG_MART,
     )
 }

@@ -8,10 +8,15 @@ import dev.whizzzkid.patches.shared.removeManifestComponentsByPrefix
 import dev.whizzzkid.patches.shared.setApplicationMetaData
 
 /**
- * Java package prefixes of attribution, user-tracking, and analytics SDKs safe to neutralize
- * without deadlocking boot-time listeners (e.g., InstallReferrerClient or AdvertisingIdClient).
+ * Java package prefixes of attribution and analytics SDKs whose background `<service>` and
+ * `<receiver>` declarations can be stripped safely from `AndroidManifest.xml`.
+ *
+ * Excludes SDKs that schedule `JobService`/`JobIntentService` components during intact init flows
+ * (e.g. Salesforce Marketing Cloud `MCService` and AltBeacon `ScanJob`, which throw
+ * `IllegalArgumentException: No such service` on API 26+ if stripped, or carry transactional push
+ * services like `MCFirebaseMessagingService`).
  */
-private val TRACKING_SDK_PACKAGES = listOf(
+private val MANIFEST_STRIP_TRACKING_PACKAGES = listOf(
     "com.adjust.sdk.",
     "com.appsflyer.",
     "com.facebook.appevents.",
@@ -25,10 +30,25 @@ private val TRACKING_SDK_PACKAGES = listOf(
     "com.google.android.gms.tagmanager.",
     "com.microsoft.clarity.",
     "com.microsoft.appcenter.analytics.",
+    "com.snowplowanalytics.",
 )
 
-private val TRACKING_SDK_DESCRIPTORS = TRACKING_SDK_PACKAGES.map { pkg -> "L${pkg.replace('.', '/')}" }
+/**
+ * Additional tracking/proximity SDKs neutralized in bytecode only so their manifest services
+ * (JobScheduler targets and transactional push receivers) do not crash on API 26+.
+ */
+private val BYTECODE_ONLY_TRACKING_PACKAGES = listOf(
+    "com.salesforce.marketingcloud.",
+    "com.exacttarget.",
+    "org.altbeacon.beacon.",
+)
 
+private val TRACKING_SDK_DESCRIPTORS =
+    (MANIFEST_STRIP_TRACKING_PACKAGES + BYTECODE_ONLY_TRACKING_PACKAGES).map { pkg ->
+        "L${pkg.replace('.', '/')}"
+    }
+
+private val SNOWPLOW_SDK_DESCRIPTORS = listOf("Lcom/snowplowanalytics/")
 private val UMP_SDK_DESCRIPTORS = listOf("Lcom/google/android/ump/")
 private val APPLOVIN_CMP_DESCRIPTORS = listOf("Lcom/applovin/")
 
@@ -56,7 +76,8 @@ private val TRACKING_OPT_OUT_META_DATA = mapOf(
 )
 
 /**
- * Fire-and-forget attribution and analytics upload methods (excludes lifecycle and async connection hooks).
+ * Fire-and-forget attribution, analytics, and beacon tracking methods (excludes lifecycle and async
+ * connection/initialization callbacks such as `MarketingCloudSdk.init` and `requestSdk`).
  */
 private val TRACKING_VOID_METHODS = setOf(
     "trackEvent",
@@ -64,11 +85,20 @@ private val TRACKING_VOID_METHODS = setOf(
     "trackPlayStoreSubscription",
     "trackThirdPartySharing",
     "trackMeasurementConsent",
+    "trackPageView",
+    "trackScreenView",
+    "trackStructuredEvent",
+    "trackSelfDescribingEvent",
+    "trackCartContents",
+    "trackCartConversion",
+    "trackInboxOpenEvent",
+    "trackMessageOpened",
     "logEvent",
     "logPurchase",
     "setUserProperty",
     "setUserId",
     "setAnalyticsCollectionEnabled",
+    "setAnalyticsEnabled",
     "recordEvent",
     "submitEvents",
     "activateApp",
@@ -84,13 +114,32 @@ private val TRACKING_VOID_METHODS = setOf(
     "setCustomTag",
     "setCustomUserId",
     "setCustomSessionId",
+    "startMonitoringBeaconsInRegion",
+    "startRangingBeaconsInRegion",
+    "startMonitoring",
+    "startRanging",
+    "scheduleAfterBackgroundWakeup",
+    "applySettingsToScheduledJob",
+    "scheduleOfImmediateScanJob",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(
     "isEnabled",
     "isActive",
+    "isAnalyticsEnabled",
+    "isPiAnalyticsEnabled",
+    "isGeofenceMessagingEnabled",
+    "isProximityMessagingEnabled",
     "getAutoLogAppEventsEnabled",
     "getAdvertiserIDCollectionEnabled",
+)
+
+/**
+ * Snowplow Android Tracker v2+ emitter dispatch methods (`Tracker.track` returns `UUID`, so
+ * suppressing `Emitter.attemptEmit` stops outbound uploads without breaking return values).
+ */
+private val SNOWPLOW_VOID_METHODS = setOf(
+    "attemptEmit",
 )
 
 private val UMP_FALSE_METHODS = setOf(
@@ -121,10 +170,10 @@ val disableTrackingPatch = patch(
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
-            // Strip only background services/receivers; keep ContentProviders so startup never throws.
+            // Strip only safe background services/receivers; keep ContentProviders and JobScheduler/push services.
             removeManifestComponentsByPrefix(
                 manifest = manifest,
-                classPrefixes = TRACKING_SDK_PACKAGES,
+                classPrefixes = MANIFEST_STRIP_TRACKING_PACKAGES,
                 componentTags = listOf("service", "receiver"),
             )
             setApplicationMetaData(manifest, TRACKING_OPT_OUT_META_DATA)
@@ -134,6 +183,11 @@ val disableTrackingPatch = patch(
             descriptorPrefixes = TRACKING_SDK_DESCRIPTORS,
             voidMethodNames = TRACKING_VOID_METHODS,
             falseMethodNames = TRACKING_FALSE_METHODS,
+        )
+
+        neutralizeSdkMethods(
+            descriptorPrefixes = SNOWPLOW_SDK_DESCRIPTORS,
+            voidMethodNames = SNOWPLOW_VOID_METHODS,
         )
 
         // Bypass Google UMP and AppLovin CMP data-collection banners while keeping callbacks intact.
