@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-22T05:47:16",
-  "description": "## [1.0.0-dev.7](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-22)\n\n### ✨ New Features\n\n* ✨ Add VeSync v6.0.30 support and extend shared tracking SDK coverage ([c3178bc](https://github.com/whizzzkid/morphe/commit/c3178bc4408e6981d3e3222be198f494061dc6c9))",
-  "download_url": "https://github.com/whizzzkid/morphe/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
+  "created_at": "2026-12-22T09:30:53",
+  "description": "## [1.0.0-dev.8](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* Remove incompatible Blind target and add pre-patch viability skills ([0127511](https://github.com/whizzzkid/morphe/commit/0127511f2e4c8165d5771f340d23a2e2b8d71c1d))",
+  "download_url": "https://github.com/whizzzkid/morphe/releases/download/v1.0.0-dev.8/patches-1.0.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.7"
+  "version": "1.0.0-dev.8"
 }
