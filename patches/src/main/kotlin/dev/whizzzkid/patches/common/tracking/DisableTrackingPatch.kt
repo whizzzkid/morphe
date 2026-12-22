@@ -31,6 +31,7 @@ private val MANIFEST_STRIP_TRACKING_PACKAGES = listOf(
     "com.microsoft.clarity.",
     "com.microsoft.appcenter.analytics.",
     "com.snowplowanalytics.",
+    "com.sensorsdata.analytics.android.",
 )
 
 /**
@@ -41,6 +42,7 @@ private val BYTECODE_ONLY_TRACKING_PACKAGES = listOf(
     "com.salesforce.marketingcloud.",
     "com.exacttarget.",
     "org.altbeacon.beacon.",
+    "com.adobe.marketing.mobile.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS =
@@ -121,6 +123,22 @@ private val TRACKING_VOID_METHODS = setOf(
     "scheduleAfterBackgroundWakeup",
     "applySettingsToScheduledJob",
     "scheduleOfImmediateScanJob",
+    "track",
+    "trackAction",
+    "trackState",
+    "collectPii",
+    "sendQueuedHits",
+    "trackAppInstall",
+    "trackInstallation",
+    "trackChannelEvent",
+    "trackViewScreen",
+    "trackViewAppClick",
+    "trackTimerEnd",
+    "profileSet",
+    "profileSetOnce",
+    "profileIncrement",
+    "profileAppend",
+    "flushSync",
 )
 
 private val TRACKING_FALSE_METHODS = setOf(

@@ -69,6 +69,21 @@ object Constants {
     )
 
     /**
+     * Compatibility metadata for VeSync by Vesync Technology Corporation.
+     *
+     * Distributed as an XAPK bundle on Uptodown and APKPure.
+     */
+    val COMPATIBILITY_VESYNC = Compatibility(
+        name = "VeSync",
+        packageName = "com.etekcity.vesyncplatform",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x00B8B0,
+        targets = listOf(
+            AppTarget(version = "6.0.30"),
+        ),
+    )
+
+    /**
      * All supported app targets shared by reusable common patches.
      */
     val SUPPORTED_APPS = arrayOf(
@@ -76,5 +91,6 @@ object Constants {
         COMPATIBILITY_BLIND,
         COMPATIBILITY_HOUSESIGMA,
         COMPATIBILITY_SHOPPERS_DRUG_MART,
+        COMPATIBILITY_VESYNC,
     )
 }
