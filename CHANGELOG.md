@@ -1,3 +1,14 @@
+## [1.0.0-dev.9](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-22)
+
+### ✨ New Features
+
+* ✨ Add shared Spoof Play Store installer patch and sideload dialog guard ([09f6611](https://github.com/whizzzkid/morphe/commit/09f66117c4b887342f1d8faeb7ccd49d11347e51))
+* Add Instant rewarded ads patch for Brick Blast ([#15](https://github.com/whizzzkid/morphe/issues/15)) ([7e3f15d](https://github.com/whizzzkid/morphe/commit/7e3f15d40842aad10e9e74594bbe40a68457c10e))
+
+### 🐛 Bug Fixes
+
+* 🛡️ Isolate API 30+ installer hooks and harden lifecycle dialog guards ([6a0aa8e](https://github.com/whizzzkid/morphe/commit/6a0aa8e4f09befd6fd1612c0e40a5e7eb18e99d4))
+
 ## [1.0.0-dev.8](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-22)
 
 ### 🐛 Bug Fixes

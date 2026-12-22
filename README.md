@@ -31,14 +31,14 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.8](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.8)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**20 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.9](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**25 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 5 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
-| 2 | [**HouseSigma**](PATCHES.md#housesigma-comhousesigmaandroid) | 5 | `7.44.0` | [`com.housesigma.android`](https://play.google.com/store/apps/details?id=com.housesigma.android) |
-| 3 | [**Shoppers Drug Mart**](PATCHES.md#shoppers-drug-mart-comloblawshoppersdrugmart) | 5 | `26.10.23` | [`com.loblaw.shoppersdrugmart`](https://play.google.com/store/apps/details?id=com.loblaw.shoppersdrugmart) |
-| 4 | [**VeSync**](PATCHES.md#vesync-cometekcityvesyncplatform) | 5 | `6.0.30` | [`com.etekcity.vesyncplatform`](https://play.google.com/store/apps/details?id=com.etekcity.vesyncplatform) |
+| 1 | [**Brick Blast - Ball Breaker**](PATCHES.md#brick-blast---ball-breaker-comeasybrainbrickballsblast) | 7 | `1.11.0` | [`com.easybrain.brick.balls.blast`](https://play.google.com/store/apps/details?id=com.easybrain.brick.balls.blast) |
+| 2 | [**HouseSigma**](PATCHES.md#housesigma-comhousesigmaandroid) | 6 | `7.44.0` | [`com.housesigma.android`](https://play.google.com/store/apps/details?id=com.housesigma.android) |
+| 3 | [**Shoppers Drug Mart**](PATCHES.md#shoppers-drug-mart-comloblawshoppersdrugmart) | 6 | `26.10.23` | [`com.loblaw.shoppersdrugmart`](https://play.google.com/store/apps/details?id=com.loblaw.shoppersdrugmart) |
+| 4 | [**VeSync**](PATCHES.md#vesync-cometekcityvesyncplatform) | 6 | `6.0.30` | [`com.etekcity.vesyncplatform`](https://play.google.com/store/apps/details?id=com.etekcity.vesyncplatform) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Development

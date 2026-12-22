@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0-dev.8",
+  "version": "1.0.0-dev.9",
   "patches": [
     {
       "name": "Change package name",
@@ -287,6 +287,33 @@
       "options": []
     },
     {
+      "name": "Instant rewarded ads",
+      "description": "Removes rewarded ad loading countdowns and grants rewarded actions immediately without playing ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.easybrain.brick.balls.blast",
+          "name": "Brick Blast - Ball Breaker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1A237E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.11.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove ads",
       "description": "Disables ad display, header bidding, and ad activities without blocking boot callbacks.",
       "default": true,
@@ -370,6 +397,87 @@
     {
       "name": "Sanitize share URLs",
       "description": "Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.easybrain.brick.balls.blast",
+          "name": "Brick Blast - Ball Breaker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1A237E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.11.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.housesigma.android",
+          "name": "HouseSigma",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1E88E5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.44.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.loblaw.shoppersdrugmart",
+          "name": "Shoppers Drug Mart",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E31837",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.10.23",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.etekcity.vesyncplatform",
+          "name": "VeSync",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00B8B0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof Play Store installer",
+      "description": "Spoofs Google Play Store as the app installer and suppresses sideload security risk dialogs.",
       "default": true,
       "category": null,
       "compatiblePackages": [

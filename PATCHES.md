@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.8** (`dev`) · **20 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.9** (`dev`) · **25 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -13,8 +13,10 @@
 | **Change package name** | Changes the package name (default: &lt;package&gt;.morphe) and app name (default: &lt;name&gt; Morphe) to allow side-by-side installation without uninstalling the original app.<br><sub>Options: Package name, App name, Update permissions, +1 more</sub> |
 | **Disable telemetry** | Disables Firebase Crashlytics, Performance, and session telemetry reporting. |
 | **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
+| **Instant rewarded ads** | Removes rewarded ad loading countdowns and grants rewarded actions immediately without playing ads. |
 | **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
 | **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+| **Spoof Play Store installer** | Spoofs Google Play Store as the app installer and suppresses sideload security risk dialogs. |
 
 ---
 
@@ -29,6 +31,7 @@
 | **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
 | **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
 | **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+| **Spoof Play Store installer** | Spoofs Google Play Store as the app installer and suppresses sideload security risk dialogs. |
 
 ---
 
@@ -43,6 +46,7 @@
 | **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
 | **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
 | **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+| **Spoof Play Store installer** | Spoofs Google Play Store as the app installer and suppresses sideload security risk dialogs. |
 
 ---
 
@@ -57,5 +61,6 @@
 | **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
 | **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
 | **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+| **Spoof Play Store installer** | Spoofs Google Play Store as the app installer and suppresses sideload security risk dialogs. |
 
 ---
