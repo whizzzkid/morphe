@@ -1,3 +1,13 @@
+## [1.0.0-dev.6](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-22)
+
+### ✨ New Features
+
+* ✨ Add Shoppers Drug Mart v26.10.23 support and extend shared patches ([7ac3a7d](https://github.com/whizzzkid/morphe/commit/7ac3a7d5c8e019e10595c35387fd800eceba8c9f))
+
+### 🐛 Bug Fixes
+
+* 🛡️ Keep SFMC/AltBeacon manifest services intact and suppress Snowplow attemptEmit ([c372b79](https://github.com/whizzzkid/morphe/commit/c372b7986979b65791b12f9ac8972e5d261260d9))
+
 ## [1.0.0-dev.5](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-21)
 
 ### ✨ New Features

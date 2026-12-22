@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.5** (`dev`) · **16 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.6** (`dev`) · **21 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -36,6 +36,20 @@
 ## HouseSigma (com.housesigma.android)
 
 **Supported versions:** `7.44.0`
+
+| Patch | Details |
+|---|---|
+| **Change package name** | Changes the package name (default: &lt;package&gt;.morphe) and app name (default: &lt;name&gt; Morphe) to allow side-by-side installation without uninstalling the original app.<br><sub>Options: Package name, App name, Update permissions, +1 more</sub> |
+| **Disable telemetry** | Disables Firebase Crashlytics, Performance, and session telemetry reporting. |
+| **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
+| **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
+| **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+
+---
+
+## Shoppers Drug Mart (com.loblaw.shoppersdrugmart)
+
+**Supported versions:** `26.10.23`
 
 | Patch | Details |
 |---|---|
