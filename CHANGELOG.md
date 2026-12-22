@@ -1,3 +1,9 @@
+## [1.0.0-dev.10](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-22)
+
+### ✨ New Features
+
+* ✨ Spoof original APK signing certificate and serialize release workflow ([#17](https://github.com/whizzzkid/morphe/issues/17)) ([9db6578](https://github.com/whizzzkid/morphe/commit/9db65788e1cc81a3dbacbba0f118b72aa8ba6fc4))
+
 ## [1.0.0-dev.9](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-22)
 
 ### ✨ New Features
