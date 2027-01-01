@@ -45,7 +45,7 @@ jobs:
           rm -f /tmp/README.ci.md /tmp/PATCHES.ci.md
 
       - name: Upload patches bundle artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: patches-bundle
           path: |
