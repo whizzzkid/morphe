@@ -43,6 +43,7 @@ private val BYTECODE_ONLY_TRACKING_PACKAGES = listOf(
     "com.exacttarget.",
     "org.altbeacon.beacon.",
     "com.adobe.marketing.mobile.",
+    "com.fullstory.",
 )
 
 private val TRACKING_SDK_DESCRIPTORS =
@@ -51,6 +52,7 @@ private val TRACKING_SDK_DESCRIPTORS =
     }
 
 private val SNOWPLOW_SDK_DESCRIPTORS = listOf("Lcom/snowplowanalytics/")
+private val FULLSTORY_SDK_DESCRIPTORS = listOf("Lcom/fullstory/")
 private val UMP_SDK_DESCRIPTORS = listOf("Lcom/google/android/ump/")
 private val APPLOVIN_CMP_DESCRIPTORS = listOf("Lcom/applovin/")
 
@@ -160,6 +162,17 @@ private val SNOWPLOW_VOID_METHODS = setOf(
     "attemptEmit",
 )
 
+/**
+ * FullStory session-replay API methods (`FS.event`, `FS.identify`, `FS.setUserVars`, `FS.log`)
+ * scoped strictly to `com.fullstory.*` so common method names never match unrelated SDKs.
+ */
+private val FULLSTORY_VOID_METHODS = setOf(
+    "event",
+    "identify",
+    "setUserVars",
+    "log",
+)
+
 private val UMP_FALSE_METHODS = setOf(
     "isConsentFormAvailable",
     "canRequestAds",
@@ -206,6 +219,11 @@ val disableTrackingPatch = patch(
         neutralizeSdkMethods(
             descriptorPrefixes = SNOWPLOW_SDK_DESCRIPTORS,
             voidMethodNames = SNOWPLOW_VOID_METHODS,
+        )
+
+        neutralizeSdkMethods(
+            descriptorPrefixes = FULLSTORY_SDK_DESCRIPTORS,
+            voidMethodNames = FULLSTORY_VOID_METHODS,
         )
 
         // Bypass Google UMP and AppLovin CMP data-collection banners while keeping callbacks intact.
