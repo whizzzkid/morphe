@@ -59,7 +59,10 @@ public final class ShareUrlSanitizer {
         "scm",
         "srsltid",
         "cmpid",
-        "s_cid"
+        "s_cid",
+        "refid",
+        "csnid",
+        "slid"
     ));
 
     private ShareUrlSanitizer() {

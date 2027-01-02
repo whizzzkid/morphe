@@ -69,6 +69,21 @@ object Constants {
     )
 
     /**
+     * Compatibility metadata for Wayfair - Shop All Things Home by Wayfair LLC.
+     *
+     * Distributed as an XAPK bundle on Uptodown and APKMirror (Android 10+ / API 29).
+     */
+    val COMPATIBILITY_WAYFAIR = Compatibility(
+        name = "Wayfair",
+        packageName = "com.wayfair.wayfair",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0x6F2C91,
+        targets = listOf(
+            AppTarget(version = "7.49.6", minSdk = 29),
+        ),
+    )
+
+    /**
      * All supported app targets shared by reusable common patches.
      */
     val SUPPORTED_APPS = arrayOf(
@@ -76,5 +91,6 @@ object Constants {
         COMPATIBILITY_HOUSESIGMA,
         COMPATIBILITY_SHOPPERS_DRUG_MART,
         COMPATIBILITY_VESYNC,
+        COMPATIBILITY_WAYFAIR,
     )
 }
