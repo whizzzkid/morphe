@@ -1,3 +1,9 @@
+## [1.0.0-dev.11](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2027-01-02)
+
+### ✨ New Features
+
+* ✨ Add Wayfair v7.49.6 support, FullStory tracking block, and sponsored content option ([#23](https://github.com/whizzzkid/morphe/issues/23)) ([8363f55](https://github.com/whizzzkid/morphe/commit/8363f55ac59388afd51ce49381195578693fb86a))
+
 ## [1.0.0-dev.10](https://github.com/whizzzkid/morphe/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-22)
 
 ### ✨ New Features

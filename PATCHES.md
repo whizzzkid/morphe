@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.10** (`dev`) · **25 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.11** (`dev`) · **32 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -59,6 +59,22 @@
 | **Change package name** | Changes the package name (default: &lt;package&gt;.morphe) and app name (default: &lt;name&gt; Morphe) to allow side-by-side installation without uninstalling the original app.<br><sub>Options: Package name, App name, Update permissions, +1 more</sub> |
 | **Disable telemetry** | Disables Firebase Crashlytics, Performance, and session telemetry reporting. |
 | **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
+| **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
+| **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
+| **Spoof Play Store installer** | Spoofs Google Play Store installer and original APK signature, and suppresses sideload security risk dialogs. |
+
+---
+
+## Wayfair (com.wayfair.wayfair)
+
+**Supported versions:** `7.49.6`
+
+| Patch | Details |
+|---|---|
+| **Change package name** | Changes the package name (default: &lt;package&gt;.morphe) and app name (default: &lt;name&gt; Morphe) to allow side-by-side installation without uninstalling the original app.<br><sub>Options: Package name, App name, Update permissions, +1 more</sub> |
+| **Disable telemetry** | Disables Firebase Crashlytics, Performance, and session telemetry reporting. |
+| **Disable tracking &amp; analytics** | Disables attribution, analytics SDKs, and data-collection consent banners. |
+| **Hide sponsored content** | Opt-in suppression of retail-media and sponsored-listing SDKs without hiding Sponsored labels. |
 | **Remove ads** | Disables ad display, header bidding, and ad activities without blocking boot callbacks. |
 | **Sanitize share URLs** | Removes tracking query parameters (such as utm_* and ign) from shared and copied URLs. |
 | **Spoof Play Store installer** | Spoofs Google Play Store installer and original APK signature, and suppresses sideload security risk dialogs. |

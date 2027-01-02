@@ -31,7 +31,7 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.10](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.10)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**25 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.11](https://github.com/whizzzkid/morphe/releases/tag/v1.0.0-dev.11)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ Click the button below, or manually add this repository URL as a patch source in
 | 2 | [**HouseSigma**](PATCHES.md#housesigma-comhousesigmaandroid) | 6 | `7.44.0` | [`com.housesigma.android`](https://play.google.com/store/apps/details?id=com.housesigma.android) |
 | 3 | [**Shoppers Drug Mart**](PATCHES.md#shoppers-drug-mart-comloblawshoppersdrugmart) | 6 | `26.10.23` | [`com.loblaw.shoppersdrugmart`](https://play.google.com/store/apps/details?id=com.loblaw.shoppersdrugmart) |
 | 4 | [**VeSync**](PATCHES.md#vesync-cometekcityvesyncplatform) | 6 | `6.0.30` | [`com.etekcity.vesyncplatform`](https://play.google.com/store/apps/details?id=com.etekcity.vesyncplatform) |
+| 5 | [**Wayfair**](PATCHES.md#wayfair-comwayfairwayfair) | 7 | `7.49.6` | [`com.wayfair.wayfair`](https://play.google.com/store/apps/details?id=com.wayfair.wayfair) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Development
